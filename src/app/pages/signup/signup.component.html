@@ -1,0 +1,92 @@
+<div class="bootstrap-wrapper">
+
+       <div class="container">
+
+        <div class="row" style="margin-top: 20px;">
+
+            <div class="col-md-6 offset-md-3">
+
+              <mat-card>
+                <div class="container text-center">
+                    <img src="assets/logo.jpg" style="width: 110px; height: 100px;" alt="Logo">
+                </div>
+
+                <h3 class="text-center">Register Here !!</h3>
+
+             <!-- {{user | json}} -->
+
+                <form (ngSubmit)="formSubmit()">
+                      <!-- User Name -->
+                      <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>User Name*</mat-label>
+                        <input [(ngModel)]="user.userName"
+                        name="userName" required
+                        matInput placeholder="Enter user name">
+                        <!-- <mat-icon matSuffix>sentiment_very_satisfied</mat-icon> -->
+                        <mat-hint>Use name must be unique !!</mat-hint>
+                      </mat-form-field>
+
+                       <!-- User Password -->
+                       <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Password*</mat-label>
+                        <input  [(ngModel)]="user.password"
+                        name="password" required
+                        type="password" matInput placeholder="Enter Password">
+                        <!-- <mat-icon matSuffix>sentiment_very_satisfied</mat-icon> 
+                        <mat-hint>Hint</mat-hint>-->
+                      </mat-form-field>
+
+                      <!-- First Name -->
+                      <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>First Name*</mat-label>
+                        <input  [(ngModel)]="user.firstname"
+                        name="firstname"  required
+                        matInput placeholder="Enter Last name">
+                        <!-- <mat-icon matSuffix>sentiment_very_satisfied</mat-icon> 
+                        <mat-hint>Hint</mat-hint>-->
+                      </mat-form-field>
+
+                      <!-- Last Name -->
+                      <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Last Name*</mat-label>
+                        <input  [(ngModel)]="user.lastName"
+                        name="lastName" required
+                         matInput placeholder="Enter Last name">
+                        <!-- <mat-icon matSuffix>sentiment_very_satisfied</mat-icon> 
+                        <mat-hint>Hint</mat-hint>-->
+                      </mat-form-field>
+
+                      <!-- Email -->
+                      <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Email*</mat-label>
+                        <input  [(ngModel)]="user.email"
+                         name="email" required
+                         type="email" matInput placeholder="Enter Email">
+                        <!-- <mat-icon matSuffix>sentiment_very_satisfied</mat-icon>
+                        <mat-hint>Hint</mat-hint>--> 
+                      </mat-form-field>
+
+                      <!-- Phone -->
+                      <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Phone Number*</mat-label>
+                        <input  [(ngModel)]="user.phone"
+                        name="phone" required
+                         type="number" matInput placeholder="Enter Number">
+                        <!-- <mat-icon matSuffix>sentiment_very_satisfied</mat-icon>
+                        <mat-hint>Hint</mat-hint>--> 
+                      </mat-form-field>
+                     
+                      <div class="container text-center">
+                        <button type="submit" mat-raised-button style="background-color: #3f51b5; color: white;">Register</button>
+                        <button mat-raised-button style="background-color: #f44336; color: white; margin-left: 20px;">Clear</button>
+                    </div>
+
+                </form>
+</mat-card>
+            </div>
+
+        </div>
+
+       </div>
+
+</div>

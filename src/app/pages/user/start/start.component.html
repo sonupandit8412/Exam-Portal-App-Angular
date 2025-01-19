@@ -1,0 +1,140 @@
+<div class="bootstrap-wrapper" *ngIf="!isSubmit">
+    <div class="container-fluid">
+       <div class="row">
+        <div class="col-md-2">
+           <!-- Instruction -->
+          
+          
+           <mat-card style="margin-top: 50px;">
+            <mat-card-content>
+                 <h4>Instructions</h4>
+                <ul>
+                    <li>Do not refaresh the page.otherwise question will change.</li>
+                    <li>Do not switch the tab.</li>
+                    <li>Do not minimise the window.</li>
+                   </ul>
+            </mat-card-content>
+           </mat-card>
+
+        </div>
+        <div class="col-md-8">
+            <!-- Question -->
+            <ng-container *ngIf="questions" class="mt20">
+              
+                <h2>On Going Quiz <b><i> {{questions[0].quiz.title}}</i> </b></h2>
+              
+            </ng-container>
+
+            <mat-card *ngFor="let q of questions; let i= index" class="mt10">
+               <mat-card-content>
+                <p><b>Q. {{i+1}}) </b><span [innerHTML]="q.content" class="ml10"></span></p>
+
+                 <mat-divider></mat-divider>
+
+                 <div class="row mt20">
+                    <div class="col-md-6">
+                        <input type="radio"
+                        [value]="q.option1"
+                         [name]="'question' +i" 
+                         [(ngModel)]="q.givenAnswer"
+                         > {{q.option1}}
+                    </div>
+                    <div class="col-md-6">
+                        <input type="radio"
+                        [value]="q.option2"
+                        [name]="'question' +i" 
+                        [(ngModel)]="q.givenAnswer"
+                        > {{q.option2}}
+                    </div>
+                 </div>
+
+                 <div class="row mt20">
+                    <div class="col-md-6">
+                        <input type="radio"
+                        [value]="q.option3" 
+                        [name]="'question' +i" 
+                        [(ngModel)]="q.givenAnswer"
+                        > {{q.option3}}
+                    </div>
+
+                    <div class="col-md-6">
+                        <input type="radio"
+                        [value]="q.option4" 
+                        [name]="'question' +i" 
+                        [(ngModel)]="q.givenAnswer"
+                        > {{q.option4}}
+                    </div>
+                 </div>
+
+               </mat-card-content>
+            </mat-card>
+
+            <div class="container text-center mt20 mb20">
+                <button mat-raised-button color="primary" (click)="submitQuiz()">Submit Quiz</button>
+            </div>
+
+        </div>
+        <div class="col-md-2">
+            <!-- Progress -->
+           
+            <mat-card style="margin-top: 50px;">
+ 
+                <mat-card-header>
+                    <mat-card-title>
+                        Progress
+                    </mat-card-title>
+                    <mat-card-subtitle>
+                        Quiz will autometically submitte when    timer reaches to <b>0:0</b>
+                    </mat-card-subtitle>
+
+                </mat-card-header>
+
+                  <mat-card-content>
+  
+                    <p class="text-center">{{getFormatedTime()}}</p>
+
+                    <mat-progress-spinner 
+                    mode="determinate" 
+                    color="accent" 
+                    style="margin: auto;" 
+                    [value]="(timer / (this.questions.length * 2 * 60)) * 100"
+                    ></mat-progress-spinner>
+                  </mat-card-content>
+                  
+            </mat-card>
+
+
+        </div>
+     </div>
+    </div>
+</div>
+
+<!-- Show the result -->
+<div class="bootstrap-wrapper" *ngIf="isSubmit">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <mat-card  class="text-center">
+                <mat-card-header>
+                    <mat-card-title>
+                        Quiz Result
+                    </mat-card-title>
+                </mat-card-header>
+                   
+                <mat-card-content>
+                    <h3>Marks Got: <b>{{marksGot}}</b></h3>
+                    <h3>Correct Answers : <b>{{correctAnswers}}</b></h3>
+                    <h3>Question Attempted : <b>{{attempted}}</b></h3>
+                </mat-card-content>
+
+                <mat-card-actions>
+                    <div  class="container text-center">
+                    <button mat-raised-button color="primary" (click)="printPage()">Print</button>
+                    <button mat-raised-button color="accent" [routerLink]="'/user-dashboard/0'" class="ml20">Home</button>
+                    </div>
+                  </mat-card-actions>
+
+            </mat-card>
+        </div>
+    </div>
+</div>
+

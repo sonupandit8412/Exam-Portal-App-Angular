@@ -1,0 +1,63 @@
+<mat-card *ngIf="user">
+
+    <h1 style="margin-left: 10px;">Your Profile Details</h1>
+    <mat-card-content>
+
+        <div class="bootstrap-wrapper">
+
+            <div class="container">
+<!-- {{user | json}} -->
+
+                <div class="container text-center">
+                    <img class="profile-image" src="https://cdn-icons-png.freepik.com/512/7093/7093729.png" alt="">
+                <h1 class="mt10">{{user.firstname}} {{user.lastName}}</h1>
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-10 offset-md-1">
+                        <!-- Table Details -->
+                         <table class="table">
+
+                            <tr>
+                                <td>User Name: </td>
+                                <td>{{user.userName}}</td>
+                            </tr>
+
+                            <tr>
+                                <td>User Id: </td>
+                                <td>EXAM{{user.id}}</td>
+                            </tr>
+
+                            <tr>
+                                <td>Phone Number: </td>
+                                <td>{{user.phone}}</td>
+                            </tr>
+
+                            <tr>
+                                <td>Role: </td>
+                                <td>{{user.authorities[0].authority}}</td>
+                            </tr>
+
+                            <tr>
+                                <td>Status: </td>
+                                <td>{{user.enabled?'Active':'Not Active'}}</td>
+                            </tr>
+
+                         </table>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div> 
+  </mat-card-content>  
+        
+        <mat-card-actions class="text-center">
+            <button mat-raised-button color="primary">UPDATE</button>
+            <button mat-raised-button color="accent" class="ml20 mr20">SHARE</button>
+        </mat-card-actions>
+
+        
+</mat-card>

@@ -1,0 +1,6 @@
+.category-button {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Adjust the spacing as needed */
+  }
+  

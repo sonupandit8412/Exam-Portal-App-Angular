@@ -1,0 +1,43 @@
+<div class="bootstrap-wrapper">
+
+    <div class="container">
+
+     <div class="row mt20">
+
+         <div class="col-md-6 offset-md-3">
+
+            <mat-card> 
+             <div class="container text-center">
+                 <img src="assets/login-app.png" style="width: 100px; height: 100px;" alt="Logo">
+             </div>
+            <h4 class="text-center">Login Here !!</h4>
+                <!-- {{loginData | json}} -->
+            <form (ngSubmit)="formSubmit()">
+
+                <!-- User Name -->
+                  <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>User Name*</mat-label>
+                    <input  required [(ngModel)]="loginData.username" name="username"
+                    matInput placeholder="Enter user name">
+                     <mat-hint>Valid user name</mat-hint>
+                  </mat-form-field>
+
+                   <!-- User Name -->
+                   <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Password*</mat-label>
+                    <input  required [(ngModel)]="loginData.password" name="password" type="password"
+                    matInput placeholder="Enter password">  
+                  </mat-form-field>
+
+                  <div class="container text-center">
+                    <button type="submit" mat-raised-button style="background-color: #3f51b5; color: white;">Login</button>
+                        <button mat-raised-button style="background-color: #f44336; color: white;" class="ml10">Register</button>
+                    
+                  </div>
+
+            </form>
+</mat-card>
+        </div>
+     </div>
+    </div>
+</div>

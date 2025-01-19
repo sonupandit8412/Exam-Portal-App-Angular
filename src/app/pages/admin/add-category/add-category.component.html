@@ -1,0 +1,49 @@
+<mat-card>
+    <h1>Add New Category</h1>
+
+<mat-card-content>
+ 
+   <div class="bootstrap-wrapper">
+
+     <div class="row">
+
+         
+        <div class="col-md-6 offset-md-3 ">
+            <form (ngSubmit)="formSubmit()">
+
+                <mat-form-field class="w-100" appearance="outline">
+       
+                  <mat-label>Title</mat-label>
+       
+                  <input type="text" name="title" matInput
+                  placeholder="Enter Title...!!"
+                  [(ngModel)]="category.title" required>
+                  
+                </mat-form-field>
+       
+
+                <mat-form-field class="w-100" appearance="outline">
+       
+                    <mat-label>Description</mat-label>
+         
+                    <textarea type="text" name="description" matInput
+                    placeholder="Enter Title...!!"
+                    [(ngModel)]="category.description" required></textarea>
+                    
+
+                  </mat-form-field>
+         
+                  <div class="container text-center mt15">
+                    <button mat-raised-button color="primary">Add</button>
+                  </div>
+
+           </form>
+        </div>
+
+     </div>
+
+   </div>   
+
+</mat-card-content>
+
+</mat-card>
